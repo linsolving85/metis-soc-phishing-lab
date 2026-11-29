@@ -12,6 +12,11 @@
    squid -k parse 沒有出現 ERROR → 設定格式正確
    （IPv6 has not been enabled 那行是環境提示，可忽略）
 
+ 不小心刪到原本的內容？
+   還沒存檔：Ctrl+X 後按 N（不存檔離開），再重新 nano 一次
+   已經存檔：照打 cp blocked.txt.bak blocked.txt 還原備份，再重加一次
+   （改設定前先留備份，是管理員的基本習慣）
+
  實務上 SOC 通常用 SSH 從座位遠端登入 Proxy，
  改完由網管執行 squid -k reconfigure 讓設定正式生效。
 

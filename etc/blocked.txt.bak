@@ -1,0 +1,7 @@
+# Squid 封鎖清單（由 /etc/squid/squid.conf 的 acl blocked 載入）
+# 每行一個網域，開頭加「.」代表連子網域一起封鎖
+# 新增時請在後面註記變更單編號
+# 本次釣魚事件變更單（SOC 主管 Cho 核准）：metis{cHJveHlfYmxvY2tsaXN0}
+.free-games.example
+.torrent-site.example
+.bad-ads.example

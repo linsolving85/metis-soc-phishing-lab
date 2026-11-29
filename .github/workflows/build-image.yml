@@ -1,5 +1,4 @@
-# 建議直接換成助教範本 repo 的 build-image.yml。
-# 這份是同樣做法的備用版：推 v* tag → 建置 → 推到 ghcr，並用 ${GITHUB_REPOSITORY,,} 把名稱轉小寫。
+# 推 v* tag → 建置兩個映像推到 ghcr：Linux 主機（.）與網站（./web），用 ${GITHUB_REPOSITORY,,} 把名稱轉小寫。
 name: build-image
 
 on:
@@ -35,7 +34,16 @@ jobs:
           push: true
           tags: ${{ env.IMAGE }}:${{ github.ref_name }}
 
+      - name: Build and push web (Proxy 管理後台)
+        id: pushweb
+        uses: docker/build-push-action@v6
+        with:
+          context: ./web
+          push: true
+          tags: ${{ env.IMAGE }}-web:${{ github.ref_name }}
+
       - name: Summary
         run: |
-          echo "### Image" >> "$GITHUB_STEP_SUMMARY"
-          echo "\`${IMAGE}:${GITHUB_REF_NAME}@${{ steps.push.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Images" >> "$GITHUB_STEP_SUMMARY"
+          echo "Linux 主機：\`${IMAGE}:${GITHUB_REF_NAME}@${{ steps.push.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "網站：\`${IMAGE}-web:${GITHUB_REF_NAME}@${{ steps.pushweb.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
