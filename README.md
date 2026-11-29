@@ -13,8 +13,8 @@
 ## 映像
 
 ```
-ghcr.io/linsolving85/metis-soc-phishing-lab:v1.6.0        # Linux 主機（第 1～3 題）
-ghcr.io/linsolving85/metis-soc-phishing-lab-web:v1.6.0    # 網站：Proxy 管理後台（第 4 題）
+ghcr.io/linsolving85/metis-soc-phishing-lab:v1.6.3        # Linux 主機（第 1～3 題）
+ghcr.io/linsolving85/metis-soc-phishing-lab-web:v1.6.3    # 網站：Proxy 管理後台（第 4 題）
 ```
 
 推 `v*` tag 時由 GitHub Actions（`.github/workflows/build-image.yml`）同時建置兩個映像並推到 ghcr，job summary 會印出含 `@sha256:` 的完整名稱。兩個套件的可見度都需設為 Public。
@@ -27,11 +27,11 @@ ghcr.io/linsolving85/metis-soc-phishing-lab-web:v1.6.0    # 網站：Proxy 管�
 | 難度／預估時間 | 簡單／20m |
 | 標籤 | linux, soc, phishing, incident-response |
 | 目標 1 → 主機名稱／類型 | phishing-lab／Linux 主機 |
-| 目標 1 → 映像 | ghcr.io/linsolving85/metis-soc-phishing-lab:v1.6.0 |
+| 目標 1 → 映像 | ghcr.io/linsolving85/metis-soc-phishing-lab:v1.6.3 |
 | 目標 1 → 登入使用者／shell | student／/bin/bash |
 | 目標 1 → 允許 sudo／SUID 提權 | 不勾 |
 | 目標 2 → 主機名稱／類型 | proxy-admin／網站 |
-| 目標 2 → 映像／網站 port | ghcr.io/linsolving85/metis-soc-phishing-lab-web:v1.6.0／80 |
+| 目標 2 → 映像／網站 port | ghcr.io/linsolving85/metis-soc-phishing-lab-web:v1.6.3／80 |
 | 提供攻擊機終端機 | 不勾 |
 | 地圖 | 自訂地圖 32 × 20：大廳 → 業務部 → SOC 鑑識室 → 機房 |
 
@@ -127,5 +127,5 @@ cat ~/guide4            # 第 3 題
 
 1. 修改 `home/` 或 `web/` 裡的檔案，新增檔案要記得在 `Dockerfile` 的 `COPY` 加上。
 2. `git add -A`、`git commit`、`git push origin main`。
-3. 推一個新 tag（例如 `v1.6.1`），等 GitHub Actions 建置完成。
+3. 推一個新 tag（例如 `v1.6.4`），等 GitHub Actions 建置完成。
 4. 把編輯器兩個目標的映像都改成新 tag，重新自動檢查與試玩。

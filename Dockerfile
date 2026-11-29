@@ -2,7 +2,8 @@
 FROM debian:stable-slim
 
 # 讓 less、grep 正確顯示中文（不設定的話 less 會把中文信當成二進位檔）
-ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 LESSCHARSET=utf-8
+# LESS=-X：離開 less 後內容留在畫面上，往上捲還看得到信件
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 LESSCHARSET=utf-8 LESS=-X
 
 RUN apt-get update && apt-get install -y --no-install-recommends less \
     && rm -rf /var/lib/apt/lists/* \
@@ -10,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends less \
     && useradd -m -s /bin/bash -G soc student \
     && echo 'cd ~' >> /home/student/.bashrc \
     && echo "bind 'set enable-bracketed-paste off'" >> /home/student/.bashrc \
-    && echo 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 LESSCHARSET=utf-8' >> /home/student/.bashrc \
+    && echo 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 LESSCHARSET=utf-8 LESS=-X' >> /home/student/.bashrc \
     && echo 'cat ~/banner.txt' >> /home/student/.bashrc
 
 # 開場畫面、調查清單、告警、受害者信箱、Proxy 與 M365 稽核日誌
