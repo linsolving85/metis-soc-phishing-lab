@@ -15,8 +15,8 @@
    kris.lee       → outlook.office.example    寄信，正常
 
  結論：除了 student，martina.huang 也中招了。
- 另外 ray.lee 也點開了假網頁（GET），但沒有送出帳密，(還是要通知並提醒，只是不用重設密碼。)
- 所以不在 POST 結果裡：點了連結 ≠ 被盜。 (請用 grep mlcrosoft proxy.log 自己驗證。)
+ 另外 ray.lee 也點開了假網頁（GET），但沒有送出帳密，
+ 所以不在 POST 結果裡：點了連結 ≠ 被盜。
 
  答案在 martina.huang 那行 sid= 後面的 metis{...}
  到 SOC 左下的門前作答。
