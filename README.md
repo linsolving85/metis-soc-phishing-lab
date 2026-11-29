@@ -39,7 +39,6 @@ ghcr.io/linsolving85/metis-soc-phishing-lab:v1.5.7
 
 - 綁定：門 e1（業務部通往 SOC 鑑識室）
 - 題目說明：SIEM 告警 student 的帳號被境外 IP 登入，原因不明。到業務部他的電腦開啟終端機，依序輸入 cat alert、grep From mbox、cat guide1，找出可疑的那封信。接著打 less mbox 進入閱讀模式，用剛剛查到的可疑寄件地址搜尋：輸入 /bounce-7731 按 Enter 跳到那封信，看完按 q 回到指令列，再打 cat guide2 對照。答案在可疑的連結裡，到檔案櫃窄道盡頭的門前作答。
-- 答案：`metis{c3BvdF90aGVfZmFrZV9saW5r}`
 - 提示 1（扣 0.1）：照打 grep From mbox，再 cat guide1 對照：第 3 封的兩個寄件地址不一樣。
 - 提示 2（扣 0.3）：less mbox 進去後打 /bounce-7731 按 Enter，會跳到釣魚信。連結畫面寫 microsoft，href 實際連到 mlcrosoft，答案在 href 網址 rid= 後面。
 
@@ -47,7 +46,6 @@ ghcr.io/linsolving85/metis-soc-phishing-lab:v1.5.7
 
 - 綁定：門 e2（SOC 鑑識室通往機房）
 - 題目說明：釣魚信寄給了整個業務部，有人只是點開，有人卻真的輸入了帳密。到 SOC 鑑識室的電腦開啟終端機，從 logs 資料夾的 Proxy 日誌找出除了 student 之外，還有誰把帳密送到假網域。查完用 cat ~/guide3 對照判讀，到 SOC 左下的門前作答。
-- 答案：`metis{cHJveHlfdmljdGltX2ZvdW5k}`
 - 提示 1（扣 0.1）：送出帳密的網頁請求叫 POST。進入 logs 資料夾後用 grep 搜 POST，檔名打 * 代表搜所有檔案。注意 POST 和 * 中間要空一格。
 - 提示 2（扣 0.3）：照打 cd logs，再打 grep POST *。答案在 martina.huang 那行 sid= 後面。
 
@@ -55,7 +53,6 @@ ghcr.io/linsolving85/metis-soc-phishing-lab:v1.5.7
 
 - 綁定：機房作答電腦（q3）
 - 題目說明：告警裡有攻擊者的境外 IP。到機房的電腦開啟終端機，用這個 IP 搜 logs 資料夾裡的稽核日誌，找出他登入後做了什麼。除了偷檔案，他還設了一樣東西，答案在那一行。查完用 cat ~/guide4 對照判讀，到機房作答電腦作答。
-- 答案：`metis{YXR0YWNrZXJfbWFpbF9ydWxl}`
 - 提示 1（扣 0.1）：告警裡的境外 IP 是 198.51.100.200。進入 logs 資料夾後用 grep 搜這個 IP，只打前面的 198.51 就夠了，後面空一格再打 *。
 - 提示 2（扣 0.3）：照打 cd logs，再打 grep 198.51 *。答案在 New-InboxRule（轉寄規則）那行 id= 後面。
 
@@ -63,7 +60,6 @@ ghcr.io/linsolving85/metis-soc-phishing-lab:v1.5.7
 
 - 綁定：機房最深處的作答電腦（q4）
 - 題目說明：最後一步：圍堵。公司上網都會經過 Proxy 伺服器（Squid 軟體），把假網域加進封鎖清單 /etc/squid/blocked.txt，全公司就連不到。用 nano 在最下面加一行假網域（記得切英文輸入法），存檔後用 squid -k parse 檢查設定，再用 cat ~/guide5 對照。改壞了可以用 cp blocked.txt.bak blocked.txt 還原。答案在清單開頭的變更單編號，到機房最深處的作答電腦作答。
-- 答案：`metis{cHJveHlfYmxvY2tsaXN0}`
 - 提示 1（扣 0.1）：用 nano 打開清單，照其他行的格式在最下面加一行假網域，開頭要加「.」才會連子網域一起封鎖。
 - 提示 2（扣 0.3）：照打 cd /etc/squid，nano blocked.txt 加一行 .mlcrosoft.example，Ctrl+O、Enter、Ctrl+X，再打 squid -k parse 確認沒有 ERROR。答案在 blocked.txt 開頭。
 
