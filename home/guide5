@@ -1,22 +1,29 @@
 **************************************************
-  判讀指南 5：Proxy 封鎖清單 blocked.txt
+  判讀指南 5：封鎖假網域，並交接後續處置
 **************************************************
- 全公司上網都會經過 Proxy（Squid），
- 只要網域在這份清單裡，所有人都連不過去。
+ 【為什麼封在 Proxy，不是防火牆？】
+ 全公司上網都經過 Proxy（Squid），網域加進封鎖清單，
+ 所有人都連不到。防火牆多半是擋 IP，但釣魚網站的 IP
+ 常常換，也可能跟正常網站共用 IP，所以網域要在 Proxy
+ 或 DNS 擋。開頭的「.」代表連 login.、mail. 子網域一起擋。
 
- 每行一個網域，開頭的「.」代表連子網域一起封鎖：
-   .mlcrosoft.example  → 也擋住 login.、mail.、upload.
+ 【對照你的結果】
+   blocked.txt 最後一行是 .mlcrosoft.example
+   squid -k parse 沒有出現 ERROR → 設定格式正確
+   （IPv6 has not been enabled 那行是環境提示，可忽略）
 
- 對照你的檔案：最後一行應該是 .mlcrosoft.example
- 如果沒有，再 nano blocked.txt 加一次。
+ 實務上 SOC 通常用 SSH 從座位遠端登入 Proxy，
+ 改完由網管執行 squid -k reconfigure 讓設定正式生效。
 
- 實務上改完還要執行 squid -k reconfigure 才會生效，
- 並且要走變更管理，所以檔案開頭有變更單編號。
- 答案就是那個編號 metis{...}，到機房最深處的作答電腦作答。
+ 答案：blocked.txt 開頭的變更單編號 metis{...}
 
- **** 事件處置清單 ****
-   [ ] 封鎖假網域 mlcrosoft.example
-   [ ] 刪除攻擊者設的轉寄規則
-   [ ] 關閉匿名分享連結
-   [ ] 重設 student、martina.huang 的密碼並登出所有裝置
+ **** SOC 調查完成，交接後續處置 ****
+ SOC 負責查清楚、先圍堵；其餘交給負責的人：
+   IT 服務台 Patty（Microsoft 365 管理中心）
+     [ ] 刪除 student 信箱的轉寄規則
+     [ ] 關閉年度簡報.pptx 的匿名分享連結
+     [ ] 重設 student、martina.huang 密碼，登出所有裝置
+     [ ] 從全公司信箱刪除這封釣魚信，郵件閘道封鎖寄件網域
+   SOC 主管 Cho
+     [ ] 客戶資料被下載，通報主管與個資窗口評估是否要通知客戶
  記住：看寄件人、看連結、不亂輸入密碼
