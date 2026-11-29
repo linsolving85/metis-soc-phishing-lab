@@ -77,13 +77,18 @@ notes.txt 只給第 1 關的照打指令，2～4 關的線索放在地圖各房�
 cat notes.txt
 cat alert
 grep From mbox
-grep http mbox          # metis{c3BvdF90aGVfZmFrZV9saW5r}
+cat guide1
+tail mbox
+cat guide2              # metis{c3BvdF90aGVfZmFrZV9saW5r}
 cd logs
-grep POST *             # amy.chen 那行 → metis{cHJveHlfdmljdGltX2ZvdW5k}
+grep POST *
+cat ~/guide3            # amy.chen 那行 → metis{cHJveHlfdmljdGltX2ZvdW5k}
 cd logs
-grep 198.51 *           # New-InboxRule 那行 → metis{YXR0YWNrZXJfbWFpbF9ydWxl}
+grep 198.51 *
+cat ~/guide4            # New-InboxRule 那行 → metis{YXR0YWNrZXJfbWFpbF9ydWxl}
 cd /etc/squid
 nano blocked.txt        # 加 .mlcrosoft.example
-cat blocked.txt         # metis{cHJveHlfYmxvY2tsaXN0}
+cat blocked.txt
+cat ~/guide5            # metis{cHJveHlfYmxvY2tsaXN0}
 ```
 平台只檢查答案，無法確認學生真的改了封鎖清單；第 4 題的答案放在清單裡，學生打開檔案時會一起看到。
