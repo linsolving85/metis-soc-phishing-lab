@@ -1,0 +1,19 @@
+**************************************************
+  判讀指南 1：grep From mbox 的結果
+**************************************************
+ 每封信會印出 2 行：
+   From 地址 日期        ← 沒冒號：郵件伺服器記錄的「真正寄件地址」
+   From: "名稱" <地址>   ← 有冒號：寄件人自己填的，可以亂寫
+
+ 對照你剛剛的結果：
+   第 1 封  hr@metis-corp.example
+            hr@metis-corp.example              → 一樣，正常
+   第 2 封  no-reply@microsoft.example
+            no-reply@microsoft.example         → 一樣，正常
+   第 3 封  bounce-7731@mlcrosoft.example
+            it-helpdesk@metis-corp.example     → 不一樣，冒名！
+
+ 再看仔細：mlcrosoft 是小寫 L，不是 i，這叫「仿冒網域」。
+ 第 3 封自稱公司 IT，其實是外部仿冒網域寄來的。
+
+ 下一步：照打 tail mbox，打開這封信來看。
