@@ -64,6 +64,14 @@ notes.txt 只給第 1 關的照打指令，2～4 關的線索放在地圖各房�
 | `~/logs/m365_audit.log` | student / 644 | Microsoft 365 稽核日誌匯出（第 3 題） |
 | `/etc/squid/blocked.txt` | root:soc / 664 | Proxy 封鎖清單，student 在 soc 群組可修改（第 4 題） |
 
+## 與真實環境的差異（教學簡化說明）
+- 指令：`ls`、`cd`、`cat`、`grep`、`nano` 全部是 Linux 內建的真實指令，用法與實務相同，沒有自製腳本或別名。
+- 信件：`mbox` 是真實信件格式，`X-Mailer: gophish` 與連結的 `?rid=` 是 Gophish 真實特徵；為了好讀拿掉部分標頭。
+- Proxy 日誌：欄位內容與 Squid 相同，但真實 Squid 使用 UNIX 時間戳且欄位更多，這裡簡化為好讀格式。
+- M365 稽核日誌：事件名稱（UserLoggedIn、FileDownloaded、AnonymousLinkCreated、New-InboxRule）是真實名稱；真實匯出為 CSV 或 JSON，這裡改成一行一筆。
+- 封鎖清單：`dstdomain` 與開頭「.」的寫法是 Squid 真實設定；實務上改完還要執行 `squid -k reconfigure` 並走變更管理，關卡未安裝 Squid 故省略。
+- 實務上大型 SOC 多在 SIEM（Splunk、Microsoft Sentinel）查詢，匯出日誌後用 grep 篩選的觀念相同。
+
 ## 參考解法（約 10 分鐘）
 ```
 cat notes.txt
