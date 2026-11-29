@@ -5,15 +5,18 @@
    From 地址 日期        ← 沒冒號：郵件伺服器記錄的「真正寄件地址」
    From: "名稱" <地址>   ← 有冒號：寄件人自己填的，可以亂寫
 
- 對照你剛剛的結果：
-   第 1 封  hr@metis-corp.example
-            hr@metis-corp.example              → 一樣，正常
-   第 2 封  no-reply@microsoft.example
-            no-reply@microsoft.example         → 一樣，正常
-   第 3 封  bounce-7731@mlcrosoft.example
-            it-helpdesk@metis-corp.example     → 不一樣，冒名！
+ 對照你剛剛的結果，信箱裡有 5 封信：
+   08:12  人資部     hr@metis-corp.example            兩行一樣，正常
+   08:40  Microsoft  no-reply@microsoft.example       兩行一樣，正常
+   09:03  IT 服務台  bounce-7731@mlcrosoft.example
+                     it-helpdesk@metis-corp.example   不一樣，冒名！
+   09:21  Kris       kris.lee@metis-corp.example      兩行一樣，正常
+   09:35  Patty      patty.lin@metis-corp.example     兩行一樣，正常
 
  再看仔細：mlcrosoft 是小寫 L，不是 i，這叫「仿冒網域」。
- 第 3 封自稱公司 IT，其實是外部仿冒網域寄來的。
+ 09:03 那封自稱公司 IT，其實是外部仿冒網域寄來的。
+ （09:35 才是真正的 IT 服務台 Patty 寄的警告公告）
 
- 下一步：照打 tail mbox，打開這封信來看。
+ 可疑信不是最新一封，tail 看不到它。
+ 下一步：照打 less mbox，進去後打 /mlcrosoft 按 Enter，
+ 直接跳到那封信。看完按 q 離開。

@@ -13,7 +13,7 @@
    09:11  FileDownloaded        下載 86 個客戶資料檔
    09:12  AnonymousLinkCreated  建立任何人都能開的分享連結
    09:13  New-InboxRule         把所有來信轉寄到假網域
-   09:14  UserLoggedIn          也登入了 amy.chen
+   09:14  UserLoggedIn          也登入了 martina.huang
 
  最危險的是轉寄規則：就算改了密碼，攻擊者仍然
  會一直收到 student 的信。處置時一定要刪掉。

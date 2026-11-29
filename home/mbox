@@ -8,6 +8,7 @@ Content-Type: text/plain; charset=UTF-8
 
 各位同仁好：12 月員工旅遊開始報名，請到內部網站填寫：
 https://intranet.metis-corp.example/trip
+人資部 無名小宅
 
 From no-reply@microsoft.example Thu Nov 26 08:40:02 2026
 Return-Path: <no-reply@microsoft.example>
@@ -34,4 +35,27 @@ Content-Type: text/html; charset=UTF-8
 <p>您的 Microsoft 365 密碼將於 24 小時內到期，逾期帳號將被停用。請立即驗證：</p>
 <p><a href="https://login.mlcrosoft.example/?rid=metis{c3BvdF90aGVfZmFrZV9saW5r}">https://login.microsoft.example/</a></p>
 <p>MetisCorp IT 服務台</p>
+
+From kris.lee@metis-corp.example Thu Nov 26 09:21:44 2026
+Return-Path: <kris.lee@metis-corp.example>
+From: "Kris" <kris.lee@metis-corp.example>
+To: student@metis-corp.example
+Subject: 下午客戶報價
+Date: Thu, 26 Nov 2026 09:21:40 +0800
+Content-Type: text/plain; charset=UTF-8
+
+下午兩點的客戶會議，報價單我放在共用資料夾了：
+https://intranet.metis-corp.example/share/quote
+
+From patty.lin@metis-corp.example Thu Nov 26 09:35:10 2026
+Return-Path: <patty.lin@metis-corp.example>
+From: "IT 服務台 Patty" <patty.lin@metis-corp.example>
+To: all@metis-corp.example
+Subject: 【公告】請勿點擊「密碼即將到期」信件
+Date: Thu, 26 Nov 2026 09:35:05 +0800
+Content-Type: text/plain; charset=UTF-8
+
+各位同仁：今天早上有偽裝成 IT 服務台的釣魚信，IT 不會寄信要你輸入密碼。
+若已點擊或輸入帳密，請立即通報 SOC。
+https://intranet.metis-corp.example/it/notice
 

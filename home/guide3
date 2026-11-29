@@ -9,14 +9,14 @@
    POST  把資料送出去（例如帳號密碼）
 
  對照你剛剛的結果，共 4 筆 POST：
-   student   → login.mlcrosoft.example   送帳密到假網域！
-   hr.lin    → intranet.metis-corp...    公司內網，正常
-   amy.chen  → login.mlcrosoft.example   送帳密到假網域！
-   kevin.ho  → outlook.office.example    寄信，正常
+   student        → login.mlcrosoft.example   送帳密到假網域！
+   patty.lin      → intranet.metis-corp...    公司內網，正常
+   martina.huang  → login.mlcrosoft.example   送帳密到假網域！
+   kris.lee       → outlook.office.example    寄信，正常
 
- 結論：除了 student，amy.chen 也中招了。
- 另外 ben.wu 也點開了假網頁（GET），但沒有送出帳密，
+ 結論：除了 student，martina.huang 也中招了。
+ 另外 ray.lee 也點開了假網頁（GET），但沒有送出帳密，
  所以不在 POST 結果裡：點了連結 ≠ 被盜。
 
- 答案在 amy.chen 那行 sid= 後面的 metis{...}
+ 答案在 martina.huang 那行 sid= 後面的 metis{...}
  到 SOC 左下的門前作答。
