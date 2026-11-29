@@ -1,0 +1,6 @@
+# Squid 封鎖清單（acl blocked dstdomain "/etc/squid/blocked.txt"）
+# 每行一個網域，開頭加「.」代表連子網域一起封鎖
+# 新增後請在變更單填入編號：metis{cHJveHlfYmxvY2tsaXN0}
+.free-games.example
+.torrent-site.example
+.bad-ads.example

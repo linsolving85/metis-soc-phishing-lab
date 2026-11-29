@@ -1,0 +1,37 @@
+From hr@metis-corp.example Thu Nov 26 08:12:40 2026
+Return-Path: <hr@metis-corp.example>
+From: "人資部" <hr@metis-corp.example>
+To: student@metis-corp.example
+Subject: 12 月員工旅遊報名
+Date: Thu, 26 Nov 2026 08:12:38 +0800
+Content-Type: text/plain; charset=UTF-8
+
+各位同仁好：12 月員工旅遊開始報名，請到內部網站填寫：
+https://intranet.metis-corp.example/trip
+
+From no-reply@microsoft.example Thu Nov 26 08:40:02 2026
+Return-Path: <no-reply@microsoft.example>
+From: "Microsoft" <no-reply@microsoft.example>
+To: student@metis-corp.example
+Subject: 您的帳戶新增了驗證方式
+Date: Thu, 26 Nov 2026 08:39:59 +0800
+Content-Type: text/plain; charset=UTF-8
+
+您的帳戶剛新增了 Authenticator 驗證。若是您本人操作，請忽略此信。
+https://account.microsoft.example/security
+
+From bounce-7731@mlcrosoft.example Thu Nov 26 09:03:17 2026
+Return-Path: <bounce-7731@mlcrosoft.example>
+Received: from mail.mlcrosoft.example (unknown [203.0.113.66])
+From: "MetisCorp IT 服務台" <it-helpdesk@metis-corp.example>
+Reply-To: <it-helpdesk@mlcrosoft.example>
+To: sales-team@metis-corp.example
+Subject: 【緊急】您的密碼將於 24 小時內到期
+Date: Thu, 26 Nov 2026 09:03:15 +0800
+X-Mailer: gophish
+Content-Type: text/html; charset=UTF-8
+
+<p>您的 Microsoft 365 密碼將於 24 小時內到期，逾期帳號將被停用。請立即驗證：</p>
+<p><a href="https://login.mlcrosoft.example/?rid=metis{c3BvdF90aGVfZmFrZV9saW5r}">https://login.microsoft.example/</a></p>
+<p>MetisCorp IT 服務台</p>
+

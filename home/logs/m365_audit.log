@@ -1,0 +1,12 @@
+# Microsoft 365 稽核日誌匯出（11/26 09:00-09:20）  時間 來源IP 帳號 動作 內容
+09:00:31 10.10.0.31     hr.lin   UserLoggedIn         公司內網
+09:02:40 10.10.0.23     student  UserLoggedIn         公司內網
+09:05:12 10.10.0.88     kevin.ho FileModified         OneDrive/週報.docx
+09:07:44 10.10.0.31     hr.lin   FileAccessed         SharePoint/人事公告.pdf
+09:10:05 198.51.100.200 student  UserLoggedIn         境外登入（瀏覽器：python-requests）
+09:11:20 198.51.100.200 student  FileDownloaded       OneDrive/Desktop/客戶資料（86 個檔案，9.2 MB）
+09:12:30 198.51.100.200 student  AnonymousLinkCreated OneDrive/年度簡報.pptx（任何人可開啟）
+09:13:02 198.51.100.200 student  New-InboxRule        規則「同步」：所有來信轉寄到 it-helpdesk@mlcrosoft.example，id=metis{YXR0YWNrZXJfbWFpbF9ydWxl}
+09:13:40 10.10.0.88     kevin.ho MailSent             客戶報價.pdf
+09:14:18 198.51.100.200 amy.chen UserLoggedIn         境外登入（瀏覽器：python-requests）
+09:15:02 10.10.0.42     amy.chen FileAccessed         OneDrive/報價單_總表.xlsx
